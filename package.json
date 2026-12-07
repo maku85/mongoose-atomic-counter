@@ -1,0 +1,62 @@
+{
+  "name": "mongoose-atomic-counter",
+  "version": "1.0.0",
+  "description": "Mongoose plugin for atomic auto-increment and sequence fields: scoped counters, periodic reset, formatted numbers, insertMany and transactions. A maintained mongoose-sequence alternative for Mongoose 8 and 9.",
+  "license": "MIT",
+  "author": "Mauro",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maku85/mongoose-atomic-counter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/maku85/mongoose-atomic-counter/issues"
+  },
+  "homepage": "https://github.com/maku85/mongoose-atomic-counter#readme",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "docs/",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "biome check .",
+    "typecheck": "tsc",
+    "coverage": "vitest run --coverage"
+  },
+  "peerDependencies": {
+    "mongoose": ">=8.0.0 <10"
+  },
+  "keywords": [
+    "mongoose",
+    "plugin",
+    "auto-increment",
+    "autoincrement",
+    "sequence",
+    "counter",
+    "mongoose-sequence alternative"
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^5.1.2",
+    "mongodb-memory-server": "^11.4.0",
+    "mongoose": "^9.13.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

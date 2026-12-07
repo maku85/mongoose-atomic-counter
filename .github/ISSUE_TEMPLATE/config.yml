@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/maku85/mongoose-atomic-counter/security/advisories/new
+    about: Duplicate numbers, data loss or anything that could be abused. Please report it privately.
+  - name: Migrating from mongoose-sequence
+    url: https://github.com/maku85/mongoose-atomic-counter/blob/main/docs/migrating-from-mongoose-sequence.md
+    about: Option and method mapping, and how to keep your existing numbers.

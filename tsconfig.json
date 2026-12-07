@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "esModuleInterop": true,
+    "skipLibCheck": true
+  },
+  "files": ["index.js", "lib/key.js", "lib/plugin.js", "test/types.check.ts", "test/types.readme.check.ts"]
+}

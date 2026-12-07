@@ -1,0 +1,74 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. If the bug can give two documents the same number, or could be abused, please report it privately instead (see SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what happened instead. Include the full error message if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: The smallest schema, plugin options and code that show the problem.
+      render: js
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: mongoose-atomic-counter version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: mongoose-version
+    attributes:
+      label: Mongoose version
+      placeholder: 9.13.2
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      placeholder: 24.23.0
+    validations:
+      required: true
+  - type: input
+    id: mongodb-version
+    attributes:
+      label: MongoDB server version
+      placeholder: 8.0.38
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: Deployment
+      options:
+        - Standalone
+        - Replica set
+        - Sharded cluster
+        - MongoDB Atlas
+        - Other or not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: features
+    attributes:
+      label: Features involved
+      options:
+        - label: Transactions or sessions
+        - label: insertMany
+        - label: scope
+        - label: resetEvery / dateField
+        - label: format
+        - label: disableHooks / manual methods

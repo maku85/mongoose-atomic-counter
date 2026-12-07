@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} / Mongoose ${{ matrix.mongoose }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+        mongoose: [8, 9]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # version from package.json "packageManager"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm install --frozen-lockfile
+      # Not committed: only switches the Mongoose major for this job.
+      - run: pnpm add -D mongoose@${{ matrix.mongoose }}
+      - run: node -e "console.log('mongoose', require('mongoose/package.json').version)"
+      # Coverage (100% thresholds) on one leg only: some branches exist for Mongoose 8 or 9 alone.
+      - run: ${{ matrix.node == 24 && matrix.mongoose == 9 && 'pnpm coverage' || 'pnpm test' }}
+
+  # Older MongoDB servers, on the locked Mongoose version. The default job above uses the
+  # server version bundled with mongodb-memory-server.
+  mongodb:
+    name: MongoDB ${{ matrix.mongodb }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mongodb: ["6.0.30", "7.0.48", "8.0.38"]
+    env:
+      MONGOMS_VERSION: ${{ matrix.mongodb }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ matrix.mongodb }}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - name: No callback-style middleware (Mongoose 9 rules)
+        run: |
+          if grep -rnE 'next\(|function \(next' index.js lib/; then
+            echo "Found next( or function (next in index.js or lib/" >&2
+            exit 1
+          fi
+
+  # Single required check for branch rules, so changing the matrices needs no settings change.
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [test, mongodb, lint]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All jobs succeeded
+        run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = false

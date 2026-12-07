@@ -7,7 +7,8 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "esModuleInterop": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "types": ["node"]
   },
-  "files": ["index.js", "lib/key.js", "lib/plugin.js", "test/types.check.ts", "test/types.readme.check.ts"]
+  "files": ["lib/key.js", "lib/plugin.js", "test/types.check.ts", "test/types.readme.check.ts"]
 }

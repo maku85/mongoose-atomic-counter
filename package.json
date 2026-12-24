@@ -51,12 +51,12 @@
     "mongoose-sequence alternative"
   ],
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "@types/node": "^22.20.7",
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^22.20.8",
     "@vitest/coverage-v8": "^5.1.2",
-    "mongodb-memory-server": "^11.4.0",
-    "mongoose": "^9.13.2",
-    "typescript": "^7.0.2",
+    "mongodb-memory-server": "^12.1.0",
+    "mongoose": "^9.13.6",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }

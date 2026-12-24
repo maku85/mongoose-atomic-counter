@@ -24,7 +24,7 @@ npm install mongoose-atomic-counter
 # or: pnpm add mongoose-atomic-counter
 ```
 
-Requires Node.js 22.12 or later and Mongoose `>=8 <10` (a peer dependency). Tested on Node.js 22, 24 and 26, and on MongoDB 6.0, 7.0, 8.0 and 8.2. Transactions need a replica set or a sharded cluster.
+Requires Node.js 22.12 or later and Mongoose `>=8 <10` (a peer dependency). Tested on Node.js 22, 24 and 26, and on MongoDB 6.0, 7.0, 8.0 and 8.3. Transactions need a replica set or a sharded cluster.
 
 ## Quick start
 
